@@ -50,9 +50,11 @@
     }
   });
 
-  /* ---------- Ouverture : la porte bleue s'ouvre sur le hero (à chaque chargement) ---------- */
-  /* Joué à chaque chargement et à chaque actualisation de la page. */
-  if (hero) {
+  /* ---------- Ouverture : la porte bleue s'ouvre sur le hero (une fois par visite) ---------- */
+  var seen = false;
+  try { seen = sessionStorage.getItem("kotouf-cine") === "1"; } catch (e) {}
+  if (!seen && hero && !window.KFX_INTRO) {
+    try { sessionStorage.setItem("kotouf-cine", "1"); } catch (e) {}
     var els = ".hero h1, .hero .lead, .hero-actions .btn, .hero .scroll-cue";
     gsap.killTweensOf(els);
     gsap.set(els, { opacity: 0, y: 30 });

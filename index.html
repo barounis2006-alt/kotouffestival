@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-fx="festival">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -2234,6 +2234,7 @@
 
     </style>
     <link rel="stylesheet" href="cinema.css" />
+    <link rel="stylesheet" href="kotouf-fx.css" />
   </head>
   <body>
     <a href="#main" class="skip-link">Aller au contenu principal</a>
@@ -3113,6 +3114,20 @@
       </section>
 
       <!-- ================= DON ================= -->
+      <section class="chiffres" id="chiffres" aria-labelledby="chiffres-titre">
+        <div class="container">
+          <h2 id="chiffres-titre">Kotouf en chiffres</h2>
+          <p>Quelques repères tirés du contenu de ce site.</p>
+          <div class="ndg">
+            <div class="ndc"><small>Photos dans la galerie</small><b data-k="gal" data-n="20">20</b></div>
+            <div class="ndc"><small>Séances au programme</small><b data-k="prog" data-n="20">20</b></div>
+            <div class="ndc"><small>Activités</small><b data-k="act" data-n="3">3</b></div>
+            <div class="ndc"><small>Langues du programme</small><b data-n="3">3</b></div>
+          </div>
+          <div class="nbar"></div>
+        </div>
+      </section>
+
       <section class="don" id="don">
         <div class="container don-inner">
           <div>
@@ -4473,6 +4488,8 @@ changeLanguage(savedLanguage);
         });
       })();
     </script>
+    <script>window.KFX_INTRO = true;</script>
     <script src="cinema.js"></script>
+    <script src="kotouf-fx.js"></script>
   </body>
 </html>
