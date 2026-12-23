@@ -1,0 +1,65 @@
+/* Palette-aware neon/glass kit: each demo sets its own variables below */
+html[data-fx=medical]{--fx-a:#3f5f49;--fx-b:#5f8668;--fx-base:var(--bg);--fx-ink:var(--fg);--fx-mut:var(--mut)}
+html[data-fx=engineering]{--fx-a:#b4531f;--fx-b:#c4622d;--fx-base:var(--ch);--fx-ink:#f2efea;--fx-mut:#c9c3ba}
+html[data-fx=kotouf]{--fx-a:var(--blue);--fx-b:var(--terra);--fx-base:var(--paper);--fx-ink:var(--ink);--fx-mut:var(--mut)}
+html[data-fx]{--fx-glow:color-mix(in srgb,var(--fx-b) 55%,transparent)}
+.fxlens{position:absolute;left:0;top:0;width:0;height:0;border-radius:99px;pointer-events:none;z-index:0;background:color-mix(in srgb,var(--fx-b) 18%,transparent);border:1px solid var(--fx-b);box-shadow:0 0 16px var(--fx-glow),0 0 34px color-mix(in srgb,var(--fx-a) 28%,transparent),inset 0 0 10px rgba(255,255,255,.2);backdrop-filter:blur(2px) brightness(1.08);-webkit-backdrop-filter:blur(2px) brightness(1.08)}
+.nav-links,.fxnav{position:relative}.nav-links a,.fxnav a{position:relative;z-index:1}
+.nav-links a:not(.btn).on,.fxnav a.on{color:var(--fx-ink)}.nav-links a:not(.btn):hover,.fxnav a:hover{color:var(--fx-ink);transform:scale(1.07)}
+.nav-links a{transition:color .25s,transform .25s}
+@media(max-width:760px){.nav-links .fxlens{display:none}}
+/* Kotouf has no menu: a pill that appears once the intro is over */
+.fxnav{position:fixed;z-index:110;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;translate:-50% -16px;display:flex;gap:2px;padding:5px;border-radius:99px;background:color-mix(in srgb,var(--fx-base) 70%,transparent);border:1px solid color-mix(in srgb,var(--fx-a) 28%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:opacity .4s,translate .4s;font-size:.9rem}
+.fxnav.show{opacity:1;translate:-50% 0;pointer-events:auto}.fxnav a{padding:7px 16px;border-radius:99px;text-decoration:none;color:var(--fx-mut);white-space:nowrap}
+@media(max-width:760px){.fxnav{display:none}}
+/* glass sidebar */
+#fxsb{position:fixed;z-index:130;left:14px;top:50%;translate:0 -50%;display:none;flex-direction:column;gap:4px;width:180px;padding:14px 10px;border-radius:22px;background:color-mix(in srgb,var(--fx-base) 66%,transparent);border:1px solid color-mix(in srgb,var(--fx-a) 30%,transparent);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:0 10px 40px color-mix(in srgb,var(--fx-a) 25%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+#fxsb.open{display:flex;animation:fxin .3s}@keyframes fxin{from{opacity:0;translate:-18px -50%}}
+#fxsb a{padding:9px 12px;border-radius:12px;color:var(--fx-mut);text-decoration:none;font-size:.92rem;border:1px solid transparent;transition:.25s}
+#fxsb a:hover,#fxsb a.on{color:var(--fx-ink);background:color-mix(in srgb,var(--fx-b) 14%,transparent);border-color:color-mix(in srgb,var(--fx-b) 55%,transparent);box-shadow:0 0 14px var(--fx-glow)}
+#fxsbt{position:fixed;z-index:131;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--fx-a) 35%,transparent);background:color-mix(in srgb,var(--fx-base) 72%,transparent);color:var(--fx-ink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;font-size:18px;box-shadow:0 0 16px var(--fx-glow)}
+@media(min-width:1500px){#fxsb{display:flex}#fxsbt{display:none}}
+/* V2 upload */
+.fxup{margin-top:18px}.fxup small{display:block;margin-top:8px;opacity:.75}
+.up2{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:170px;min-height:46px;padding:11px 24px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:600;color:#fff!important;background:linear-gradient(120deg,var(--fx-a),var(--fx-b))!important;box-shadow:0 0 22px var(--fx-glow);transition:box-shadow .3s,min-width .4s}
+.up2:hover{box-shadow:0 0 34px var(--fx-glow)}.up2::before{content:"";position:absolute;inset:0;width:var(--p,0%);background:rgba(255,255,255,.3)}
+.up2>*{position:relative}.upi{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.up2:hover .upi{transform:translateY(-3px)}.up2.busy{pointer-events:none;min-width:220px}.up2.busy .upi{animation:ufl .8s ease-in-out infinite}@keyframes ufl{50%{transform:translateY(-6px);opacity:.4}}
+.up2.done{background:linear-gradient(120deg,var(--fx-b),var(--fx-a))!important}
+/* V63 dashboard */
+.ndg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
+.ndc{background:color-mix(in srgb,var(--fx-ink) 6%,transparent);border:1px solid color-mix(in srgb,var(--fx-ink) 16%,transparent);border-radius:18px;padding:16px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .3s,box-shadow .3s}
+.ndc:hover{transform:translateY(-4px);box-shadow:0 10px 34px var(--fx-glow)}.ndc small{display:block;opacity:.8}.ndc b{display:block;font-size:2.3rem;line-height:1.2;color:var(--fx-ink);text-shadow:0 0 14px var(--fx-glow);font-weight:600}
+.nbar{display:grid;gap:14px;margin-top:26px}.nbar div{display:grid;gap:6px}.nbar span{display:block;height:9px;border-radius:99px;background:color-mix(in srgb,var(--fx-ink) 12%,transparent)}.nbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--fx-a),var(--fx-b));box-shadow:0 0 10px var(--fx-glow)}
+.fxnote{margin-top:18px;font-size:.85rem;opacity:.7}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Site principal Kotouf : palette du site ===== */
+html[data-fx=festival]{--fx-a:var(--blue);--fx-b:var(--terracotta);--fx-base:var(--paper);--fx-ink:var(--ink);--fx-mut:var(--ink-soft)}
+#site-nav ul{position:relative}#site-nav a{position:relative;z-index:1}
+#site-nav a.kfx-on{color:var(--blue-deep)}#site-nav a:hover{transform:scale(1.06)}
+@media(max-width:860px){#site-nav .fxlens{display:none}}
+/* tableau de bord V63 */
+.chiffres{padding:clamp(64px,9vw,120px) 0;background:var(--sand-deep);color:var(--ink)}
+.chiffres h2{margin-bottom:.3em}.chiffres .nbar span{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+/* bouton V2 : animation de progression sur le bouton réel du formulaire (le texte reste géré par la page) */
+.btn.kfx-up{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--blue),var(--terracotta))!important;color:#fff!important;border:0;box-shadow:0 0 22px var(--fx-glow);transition:box-shadow .3s}
+.btn.kfx-up:hover{box-shadow:0 0 34px var(--fx-glow)}
+.btn.kfx-up::before{content:"";position:absolute;inset:0;width:var(--p,0%);background:rgba(255,255,255,.3);pointer-events:none}
+.btn.kfx-up.busy::after{content:"↑";margin-left:8px;display:inline-block;animation:ufl .8s ease-in-out infinite}
+.btn.kfx-up.done{background:linear-gradient(120deg,var(--terracotta),var(--blue))!important}
+.btn.kfx-up.done::after{content:"✓";margin-left:8px}
+/* intro cinématique : portes, puis zoom à travers l'arche */
+html.kfx-lock{overflow:hidden}
+.kfx-intro{position:fixed;inset:0;z-index:10000;background:#f9e6c8;overflow:hidden;cursor:pointer}
+.kfx-intro svg{position:absolute;inset:0;width:100%;height:100%}
+.kfx-doors{position:absolute;inset:0;z-index:2;display:flex;perspective:1800px}
+.kfx-door{flex:1;position:relative;border:5px solid #0b1d2b;box-shadow:inset 0 0 90px rgba(0,0,0,.5);backface-visibility:hidden;background:radial-gradient(circle,#e7c27d 0 4px,transparent 5px) 0 0/62px 62px,repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 76px),linear-gradient(180deg,#2f78a8,#153650)}
+.kfx-door.l{transform-origin:left center}.kfx-door.r{transform-origin:right center}
+.kfx-door i{position:absolute;bottom:14%;left:0;right:0;font:normal 400 clamp(2.4rem,9vw,7rem)/1 var(--font-display);color:#f3e9d7}
+.kfx-door.l i{text-align:right;padding-right:2vw}.kfx-door.r i{text-align:left;padding-left:2vw}
+.kfx-title{position:absolute;z-index:3;left:0;right:0;top:18%;text-align:center;color:var(--blue-deep);pointer-events:none;text-shadow:0 2px 18px rgba(255,255,255,.85)}
+.kfx-title b{display:block;font:900 clamp(3rem,10vw,6.5rem)/1.1 var(--font-display);direction:rtl}
+.kfx-title span{display:block;margin-top:8px;font:400 .8rem/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--terracotta-deep)}
+.kfx-veil{position:absolute;inset:0;z-index:4;background:var(--sand);opacity:0;pointer-events:none}
+.kfx-skip{position:absolute;z-index:5;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:9px 18px;border-radius:99px;border:1px solid rgba(18,50,69,.25);background:rgba(255,253,248,.8);color:var(--blue-deep);font:inherit;font-size:.9rem;cursor:pointer;backdrop-filter:blur(8px)}
